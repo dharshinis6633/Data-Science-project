@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Supermarket Analytics{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; padding: 2rem 0; }
+        .logo { text-align: center; margin-bottom: 3rem; }
+        .logo h1 { color: #10b981; font-size: 1.5rem; }
+        .nav-item { display: block; padding: 1rem 2rem; color: #94a3b8; text-decoration: none; transition: all 0.3s; border-left: 3px solid transparent; }
+        .nav-item:hover, .nav-item.active { background: #334155; color: #10b981; border-left-color: #10b981; }
+        .main-content { margin-left: 280px; min-height: 100vh; padding: 2rem; }
+        .header { background: #1e293b; padding: 2rem; border-radius: 1rem; margin-bottom: 2rem; }
+        .card { background: #1e293b; border-radius: 1rem; padding: 2rem; margin-bottom: 2rem; border: 1px solid #334155; }
+        .btn { background: #10b981; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .btn:hover { background: #059669; transform: translateY(-2px); }
+        .grid { display: grid; gap: 2rem; }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        @media (max-width: 768px) { .sidebar { width: 100%; height: auto; position: relative; } .main-content { margin-left: 0; } .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h1>🛒 Analytics</h1>
+        </div>
+        <nav>
+            <a href="/" class="nav-item {% if request.endpoint == 'index' %}active{% endif %}">📤 Upload Data</a>
+            <a href="/dashboard" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 Dashboard</a>
+            <a href="/customers" class="nav-item {% if request.endpoint == 'customers' %}active{% endif %}">👥 Customers</a>
+            <a href="/products" class="nav-item {% if request.endpoint == 'products' %}active{% endif %}">🛍️ Products</a>
+            <a href="/insights" class="nav-item {% if request.endpoint == 'insights' %}active{% endif %}">💡 Insights</a>
+            <a href="/reports" class="nav-item {% if request.endpoint == 'reports' %}active{% endif %}">📋 Reports</a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

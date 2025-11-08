@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Products - Supermarket Analytics{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 style="color: #10b981; margin-bottom: 0.5rem;">🛍️ Product Analysis</h1>
+    <p style="color: #94a3b8;">Insights about your product performance</p>
+</div>
+
+{% if data.popular_product %}
+<div class="card" style="background: linear-gradient(135deg, #10b981, #059669); text-align: center;">
+    <h3 style="color: white; margin-bottom: 1rem;">🏆 Best Selling Product</h3>
+    <p style="font-size: 2rem; color: white; font-weight: bold; margin-bottom: 0.5rem;">{{ data.popular_product.name }}</p>
+    <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1rem;">
+        <div>
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">Units Sold</p>
+            <p style="color: white; font-size: 1.25rem; font-weight: bold;">{{ data.popular_product.count }}</p>
+        </div>
+        <div>
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">Revenue</p>
+            <p style="color: white; font-size: 1.25rem; font-weight: bold;">${{ "%.2f"|format(data.popular_product.revenue) }}</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+
+{% if data.product_analysis %}
+<div class="card">
+    <h3 style="color: #10b981; margin-bottom: 2rem;">📈 Top Products by Revenue</h3>
+    <div class="grid grid-2">
+        {% for product in data.product_analysis[:4] %}
+        <div style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; border: 1px solid #334155;">
+            <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">{{ product.product }}</h4>
+            <p style="font-size: 1.25rem; font-weight: bold; color: #10b981;">${{ "%.2f"|format(product.revenue) }}</p>
+            <p style="color: #64748b; font-size: 0.875rem;">Total Revenue</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 1rem;">📈 Product Metrics</h3>
+        <div style="space-y: 1rem;">
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #334155;">
+                <span style="color: #94a3b8;">Top Product</span>
+                <span style="color: #10b981; font-weight: bold;">{{ data.popular_product.name if data.popular_product else 'N/A' }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #334155;">
+                <span style="color: #94a3b8;">Units Sold</span>
+                <span style="color: #10b981; font-weight: bold;">{{ data.popular_product.count if data.popular_product else 'N/A' }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0;">
+                <span style="color: #94a3b8;">Revenue</span>
+                <span style="color: #10b981; font-weight: bold;">${{ "%.2f"|format(data.popular_product.revenue) if data.popular_product else 'N/A' }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 1rem;">💡 Product Insights</h3>
+        <div style="space-y: 1rem;">
+            {% for insight in data.insights %}
+            {% if 'product' in insight.lower() or 'item' in insight.lower() %}
+            <div style="background: #0f172a; padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #10b981;">
+                <p style="color: #e2e8f0;">{{ insight }}</p>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="color: #10b981; margin-bottom: 1rem;">🔧 Product Actions</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button class="btn">Product Report</button>
+    </div>
+</div>
+{% endblock %}

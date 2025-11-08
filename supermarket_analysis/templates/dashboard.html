@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Supermarket Analytics{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 style="color: #10b981; margin-bottom: 0.5rem;">📊 Analytics Dashboard</h1>
+    <p style="color: #94a3b8;">Overview of your supermarket performance</p>
+</div>
+
+<div class="grid grid-4">
+    <div class="card" style="text-align: center;">
+        <h3 style="color: #64748b; font-size: 0.875rem; text-transform: uppercase; margin-bottom: 1rem;">Total Records</h3>
+        <p style="font-size: 2rem; font-weight: bold; color: #10b981;">{{ data.summary.total_records }}</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 style="color: #64748b; font-size: 0.875rem; text-transform: uppercase; margin-bottom: 1rem;">Customers</h3>
+        <p style="font-size: 2rem; font-weight: bold; color: #10b981;">{{ data.summary.unique_customers }}</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 style="color: #64748b; font-size: 0.875rem; text-transform: uppercase; margin-bottom: 1rem;">Total Sales</h3>
+        <p style="font-size: 2rem; font-weight: bold; color: #10b981;">${{ "%.2f"|format(data.summary.total_sales) }}</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 style="color: #64748b; font-size: 0.875rem; text-transform: uppercase; margin-bottom: 1rem;">Avg Purchase</h3>
+        <p style="font-size: 2rem; font-weight: bold; color: #10b981;">${{ "%.2f"|format(data.summary.avg_purchase) }}</p>
+    </div>
+</div>
+
+{% if data.popular_product %}
+<div class="card" style="text-align: center; background: linear-gradient(135deg, #10b981, #059669);">
+    <h3 style="color: white; margin-bottom: 1rem;">🏆 Most Popular Product</h3>
+    <p style="font-size: 1.5rem; color: white; font-weight: bold;">{{ data.popular_product.name }}</p>
+    <p style="color: rgba(255,255,255,0.8);">{{ data.popular_product.count }} purchases</p>
+</div>
+{% endif %}
+
+<div class="card">
+    <h3 style="color: #10b981; margin-bottom: 2rem;">📈 Performance Charts</h3>
+    <div style="text-align: center;">
+        <img src="data:image/png;base64,{{ data.chart }}" alt="Analytics Charts" style="max-width: 100%; border-radius: 0.5rem;">
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 1rem;">🚀 Quick Actions</h3>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="/customers" class="btn">View Customers</a>
+            <a href="/products" class="btn">Analyze Products</a>
+            <a href="/insights" class="btn">Get Insights</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 1rem;">📋 Recent Activity</h3>
+        <p style="color: #94a3b8;">Data uploaded and processed successfully</p>
+        <p style="color: #64748b; font-size: 0.875rem;">{{ data.summary.total_records }} records analyzed</p>
+    </div>
+</div>
+{% endblock %}

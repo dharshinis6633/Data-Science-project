@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Supermarket Analytics{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 style="color: #10b981; margin-bottom: 0.5rem;">📋 Reports & Export</h1>
+    <p style="color: #94a3b8;">Generate and download comprehensive reports</p>
+</div>
+
+<div class="card" style="background: linear-gradient(135deg, #10b981, #059669); color: white; text-align: center;">
+    <h3 style="margin-bottom: 1rem;">📊 Analysis Summary</h3>
+    <div class="grid grid-4" style="margin: 2rem 0;">
+        <div>
+            <p style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">{{ data.summary.total_records }}</p>
+            <p style="opacity: 0.8;">Records</p>
+        </div>
+        <div>
+            <p style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">{{ data.summary.unique_customers }}</p>
+            <p style="opacity: 0.8;">Customers</p>
+        </div>
+        <div>
+            <p style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">${{ "%.0f"|format(data.summary.total_sales) }}</p>
+            <p style="opacity: 0.8;">Revenue</p>
+        </div>
+        <div>
+            <p style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">{{ data.popular_product.name if data.popular_product else 'N/A' }}</p>
+            <p style="opacity: 0.8;">Top Product</p>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 2rem;">📄 Available Reports</h3>
+        <div style="space-y: 1rem;">
+            <div onclick="exportPDF()" style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #334155; transition: all 0.3s;" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='#334155'">
+                <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">📊 Executive Summary</h4>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Complete analysis with charts and insights</p>
+            </div>
+            <div onclick="exportCSV()" style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #334155; transition: all 0.3s;" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='#334155'">
+                <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">📈 Data Export</h4>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Raw data and metrics in CSV format</p>
+            </div>
+            <div onclick="exportJSON()" style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #334155; transition: all 0.3s;" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='#334155'">
+                <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">🔧 API Data</h4>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Structured data in JSON format</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 2rem;">🔗 Share & Collaborate</h3>
+        <div style="space-y: 1rem;">
+            <div onclick="shareLink()" style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #334155; transition: all 0.3s;" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='#334155'">
+                <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">🌐 Share Dashboard</h4>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Generate shareable link</p>
+            </div>
+            <div onclick="emailReport()" style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #334155; transition: all 0.3s;" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='#334155'">
+                <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">📧 Email Report</h4>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Send analysis via email</p>
+            </div>
+            <div onclick="scheduleReport()" style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #334155; transition: all 0.3s;" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='#334155'">
+                <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">⏰ Schedule Reports</h4>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Automated report generation</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="color: #10b981; margin-bottom: 1rem;">🎯 Quick Actions</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+        <a href="/" class="btn" style="background: #334155;">New Analysis</a>
+        <button class="btn" style="background: #334155;" onclick="printReport()">Print Report</button>
+    </div>
+</div>
+
+<script>
+function exportPDF() {
+    alert('📄 PDF export feature coming soon!');
+}
+
+function exportCSV() {
+    const csvData = `Metric,Value
+Total Records,{{ data.summary.total_records }}
+Unique Customers,{{ data.summary.unique_customers }}
+Total Sales,${{ "%.2f"|format(data.summary.total_sales) }}
+Average Purchase,${{ "%.2f"|format(data.summary.avg_purchase) }}
+Top Product,{{ data.popular_product.name if data.popular_product else 'N/A' }}`;
+    
+    const blob = new Blob([csvData], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'supermarket_analysis.csv';
+    a.click();
+}
+
+function exportJSON() {
+    const jsonData = {{ data|tojson }};
+    const blob = new Blob([JSON.stringify(jsonData, null, 2)], { type: 'application/json' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'analysis_data.json';
+    a.click();
+}
+
+function shareLink() {
+    navigator.clipboard.writeText(window.location.origin + '/dashboard');
+    alert('🔗 Dashboard link copied to clipboard!');
+}
+
+function emailReport() {
+    alert('📧 Email feature coming soon!');
+}
+
+function scheduleReport() {
+    alert('⏰ Scheduling feature coming soon!');
+}
+
+function printReport() {
+    window.print();
+}
+</script>
+{% endblock %}

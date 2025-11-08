@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Customers - Supermarket Analytics{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 style="color: #10b981; margin-bottom: 0.5rem;">👥 Customer Analysis</h1>
+    <p style="color: #94a3b8;">Detailed insights about your customers</p>
+</div>
+
+{% if data.top_customers %}
+<div class="card">
+    <h3 style="color: #10b981; margin-bottom: 2rem;">💎 Top Performing Customers</h3>
+    <div class="grid grid-3">
+        {% for customer in data.top_customers[:6] %}
+        <div style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; text-align: center; border: 1px solid #334155;">
+            <h4 style="color: #e2e8f0; margin-bottom: 0.5rem;">{{ customer.id }}</h4>
+            <p style="font-size: 1.25rem; font-weight: bold; color: #10b981;">${{ "%.2f"|format(customer.total) }}</p>
+            <p style="color: #64748b; font-size: 0.875rem;">Total Spent</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 1rem;">📊 Customer Metrics</h3>
+        <div style="space-y: 1rem;">
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #334155;">
+                <span style="color: #94a3b8;">Total Customers</span>
+                <span style="color: #10b981; font-weight: bold;">{{ data.summary.unique_customers }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #334155;">
+                <span style="color: #94a3b8;">Average Spend</span>
+                <span style="color: #10b981; font-weight: bold;">${{ "%.2f"|format(data.summary.avg_purchase) }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0;">
+                <span style="color: #94a3b8;">Total Revenue</span>
+                <span style="color: #10b981; font-weight: bold;">${{ "%.2f"|format(data.summary.total_sales) }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="color: #10b981; margin-bottom: 1rem;">🎯 Customer Insights</h3>
+        <div style="space-y: 1rem;">
+            {% for insight in data.insights %}
+            {% if 'customer' in insight.lower() or 'age' in insight.lower() or 'gender' in insight.lower() %}
+            <div style="background: #0f172a; padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #10b981;">
+                <p style="color: #e2e8f0;">{{ insight }}</p>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="color: #10b981; margin-bottom: 1rem;">🔍 Customer Actions</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button class="btn">Export Customer List</button>
+    </div>
+</div>
+{% endblock %}
